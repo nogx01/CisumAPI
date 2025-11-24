@@ -1,0 +1,58 @@
+// api.js
+import express from 'express';
+import dotenv from 'dotenv';
+import mongoose from 'mongoose';
+import EventoNatal from './[OCULTO].js';
+import path from 'path';
+import cors from 'cors';
+
+dotenv.config();
+
+const app = express();
+const PORT = [OCULTO];
+
+// ---------- MIDDLEWARES ----------
+app.use(cors());
+app.use(express.json());
+
+// ---------- CONEXÃO ----------
+const connectDB = async () => {
+  try {
+    await mongoose.connect(process.env.[OCULTO]);
+    console.log('Conectado ao MongoDB');
+  } catch (err) {
+    console.error('Erro MongoDB:', err);
+    process.exit(1);
+  }
+};
+connectDB();
+
+// ---------- ROTA API (ANTES DE SERVIR HTML) ----------
+app.get('/[OCULTO]', async (req, res) => {
+  console.log('GET /[OCULTO]');
+  try {
+    const dados = await EventoNatal.find().lean();
+    res.json({ sucesso: true, total: dados.length, dados });
+  } catch (err) {
+    console.error('Erro /[OCULTO]:', err);
+    res.status(500).json({ sucesso: false, erro: err.message });
+  }
+});
+
+// ---------- SERVIR HTML ----------
+app.get('/', (req, res) => {
+  const file = path.join(process.cwd(), '[OCULTO].html');
+  res.sendFile(file, err => {
+    if (err) {
+      console.error('Erro sendFile:', err);
+      res.status(500).send('Erro interno');
+    }
+  });
+});
+
+// ---------- INICIAR ----------
+app.listen(PORT, () => {
+  console.log(`Servidor: http://localhost:${PORT}`);
+  console.log(`Ranking: http://localhost:${PORT}`);
+  console.log(`API:     http://localhost:${PORT}/[OCULTO]`);
+});
